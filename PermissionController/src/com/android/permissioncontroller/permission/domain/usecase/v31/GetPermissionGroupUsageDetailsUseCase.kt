@@ -303,21 +303,7 @@ class GetPermissionGroupUsageDetailsUseCase(
 
         private fun permissionGroupToOpNamesMap(): Map<String, List<String>> {
             val permissionGroupOpNamesMap = mutableMapOf<String, MutableList<String>>()
-            val permissionGroups =
-                listOf(
-                    Manifest.permission_group.CAMERA,
-                    Manifest.permission_group.LOCATION,
-                    Manifest.permission_group.MICROPHONE,
-                    Manifest.permission_group.SENSORS,
-                    Manifest.permission_group.CALENDAR,
-                    Manifest.permission_group.CALL_LOG,
-                    Manifest.permission_group.CONTACTS,
-                    Manifest.permission_group.STORAGE,
-                    Manifest.permission_group.NEARBY_DEVICES,
-                    Manifest.permission_group.PHONE,
-                    Manifest.permission_group.ACTIVITY_RECOGNITION,
-                    Manifest.permission_group.SMS,
-                )
+            val permissionGroups = com.android.permissioncontroller.permission.ui.model.v31.PermissionUsageControlPreferenceUtils.SENSOR_DATA_PERMISSIONS
             permissionGroups.forEach { permissionGroup ->
                 val opNames =
                     PermissionMapping.getPlatformPermissionNamesOfGroup(permissionGroup)
